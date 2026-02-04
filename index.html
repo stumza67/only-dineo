@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dineo, Will You Be My Valentine? 💖</title>
+  <style>
+    :root{
+      --white:#ffffff;
+      --pink:#ff6fb1;
+      --red:#ff2e63;
+      --purple:#7b4cff;
+      --soft:#fff0f7;
+    }
+    *{box-sizing:border-box;font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;}
+    body{
+      margin:0;
+      min-height:100vh;
+      background: radial-gradient(circle at top, var(--soft), #ffd1e8 40%, #e7dbff 80%);
+      color:#3a0b2e;
+      overflow-x:hidden;
+    }
+    header{
+      text-align:center;
+      padding:40px 16px 24px;
+    }
+    header h1{
+      font-size:clamp(28px,6vw,48px);
+      margin:0;
+      color:var(--pink);
+      text-shadow:0 8px 30px rgba(255,111,177,.35);
+    }
+    header p{
+      max-width:720px;
+      margin:12px auto 0;
+      font-size:clamp(14px,3.5vw,18px);
+      color:#5b1b44;
+    }.card{
+  max-width:900px;
+  margin:16px auto 32px;
+  background:rgba(255,255,255,.75);
+  backdrop-filter: blur(6px);
+  border-radius:24px;
+  padding:24px;
+  box-shadow:0 30px 80px rgba(123,76,255,.18);
+  border:2px solid rgba(255,111,177,.25);
+}
+
+.question{
+  border-radius:18px;
+  padding:18px;
+  margin:16px 0;
+  background: linear-gradient(135deg, #fff, #fff7fb);
+  border:1px dashed rgba(255,46,99,.35);
+  position:relative;
+  overflow:hidden;
+}
+.question h3{
+  margin:0 0 12px;
+  font-size:clamp(16px,4vw,22px);
+}
+.actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+button{
+  appearance:none;
+  border:none;
+  padding:12px 22px;
+  border-radius:999px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.yes{
+  background:linear-gradient(135deg, var(--pink), var(--purple));
+  color:white;
+  box-shadow:0 10px 25px rgba(255,111,177,.45);
+}
+.no{
+  background:linear-gradient(135deg, #ffe0ee, #ffd6e3);
+  color:#8a2457;
+  box-shadow:0 10px 25px rgba(255,46,99,.18);
+}
+button:hover{transform:translateY(-2px); filter:brightness(1.05);} 
+button:active{transform:translateY(0);} 
+
+.reaction{
+  min-height:120px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:10px;
+  position:relative;
+}
+
+/* Teddy styles */
+.teddy{
+  font-size:80px;
+  animation: pop .5s ease forwards;
+  filter: drop-shadow(0 12px 20px rgba(0,0,0,.15));
+}
+.happy{ color:#ff7bbf; }
+.sad{ color:#c35a86; }
+
+.kisses{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.kiss{
+  position:absolute;
+  font-size:20px;
+  animation: floatUp 2s ease-in forwards;
+}
+
+@keyframes pop{
+  0%{transform:scale(.4); opacity:0}
+  70%{transform:scale(1.1); opacity:1}
+  100%{transform:scale(1);}
+}
+@keyframes floatUp{
+  0%{transform:translateY(20px) scale(.8); opacity:0}
+  20%{opacity:1}
+  100%{transform:translateY(-80px) scale(1.1); opacity:0}
+}
+
+/* Floating hearts background */
+.hearts span{
+  position:fixed;
+  bottom:-40px;
+  font-size:20px;
+  animation: rise linear infinite;
+  opacity:.6;
+  filter: drop-shadow(0 6px 10px rgba(255,46,99,.35));
+}
+@keyframes rise{
+  to{ transform:translateY(-120vh) rotate(360deg); opacity:0; }
+}
+
+footer{
+  text-align:center;
+  padding:24px;
+  color:#6a2450;
+  font-weight:600;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dineo 💗 Will You Be My Valentine?</h1>
+    <p>Every click is a little heartbeat of mine. Take your time, smile, and answer from your heart 🤍</p>
+  </header>  <section class="card"><div class="question" data-q="1">
+  <h3>1) Do you feel safe and loved when you’re with me?</h3>
+  <div class="actions">
+    <button class="yes">Yes 💖</button>
+    <button class="no">No 💔</button>
+  </div>
+  <div class="reaction"></div>
+</div>
+
+<div class="question" data-q="2">
+  <h3>2) Can I keep choosing you, today and every day?</h3>
+  <div class="actions">
+    <button class="yes">Yes 💞</button>
+    <button class="no">No 💔</button>
+  </div>
+  <div class="reaction"></div>
+</div>
+
+<div class="question" data-q="3">
+  <h3>3) Do you believe what we have is rare and real?</h3>
+  <div class="actions">
+    <button class="yes">Yes ✨</button>
+    <button class="no">No 💔</button>
+  </div>
+  <div class="reaction"></div>
+</div>
+
+<div class="question" data-q="4">
+  <h3>4) Would you let me be your peace on loud days?</h3>
+  <div class="actions">
+    <button class="yes">Yes 🕊️</button>
+    <button class="no">No 💔</button>
+  </div>
+  <div class="reaction"></div>
+</div>
+
+<div class="question" data-q="5">
+  <h3>5) Dineo… will you be my Valentine? 🌹</h3>
+  <div class="actions">
+    <button class="yes">YES!! 🥰</button>
+    <button class="no">No 💔</button>
+  </div>
+  <div class="reaction"></div>
+</div>
+
+  </section>  <footer>
+    Made with love, courage, and a million heartbeats ❤️<br/>
+    <small>(Turn your sound on 🎶)</small>
+  </footer>  <!-- Floating hearts -->  <div class="hearts" id="hearts"></div>  <script>
+    // Background music
+    const music = new Audio('https://cdn.pixabay.com/audio/2022/03/15/audio_5b1b9c5b9d.mp3');
+    music.loop = true;
+    document.body.addEventListener('click', () => {
+      if (music.paused) music.play().catch(()=>{});
+    }, { once:true });
+
+    // Floating hearts generator
+    const hearts = document.getElementById('hearts');
+    const heartEmojis = ['💖','💗','💘','❤️','💞'];
+    setInterval(()=>{
+      const s = document.createElement('span');
+      s.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.animationDuration = (6 + Math.random()*6) + 's';
+      hearts.appendChild(s);
+      setTimeout(()=>s.remove(),12000);
+    }, 600);
+
+    // Teddy reactions
+    document.querySelectorAll('.question').forEach(q=>{
+      const reaction = q.querySelector('.reaction');
+      const yesBtn = q.querySelector('.yes');
+      const noBtn = q.querySelector('.no');
+
+      yesBtn.addEventListener('click', ()=>showHappy(reaction));
+      noBtn.addEventListener('mouseover', ()=>{
+        noBtn.style.position='relative';
+        noBtn.style.left = (Math.random()*120-60)+'px';
+      });
+      noBtn.addEventListener('click', ()=>showSad(reaction));
+    });
+
+    function showHappy(container){
+      container.innerHTML='';
+      const teddy = document.createElement('div');
+      teddy.className='teddy happy';
+      teddy.textContent='🧸';
+      container.appendChild(teddy);
+
+      const kisses = document.createElement('div');
+      kisses.className='kisses';
+      container.appendChild(kisses);
+
+      for(let i=0;i<12;i++){
+        const k = document.createElement('div');
+        k.className='kiss';
+        k.textContent='💋';
+        k.style.left = (20 + Math.random()*60) + '%';
+        k.style.bottom = '10px';
+        k.style.animationDelay = (Math.random()*0.8)+'s';
+        kisses.appendChild(k);
+      }
+    }
+
+    function showSad(container){
+      container.innerHTML='';
+      const teddy = document.createElement('div');
+      teddy.className='teddy sad';
+      teddy.textContent='🧸';
+      container.appendChild(teddy);
+    }
+
+    // Final poem reveal
+    const lastQ = document.querySelector('[data-q="5"] .yes');
+    lastQ.addEventListener('click', ()=>{
+      setTimeout(()=>{
+        const poem = document.createElement('div');
+        poem.className='card';
+        poem.innerHTML = `
+          <h2 style="text-align:center;color:#ff6fb1">For You, Dineo 🌸</h2>
+          <p style="text-align:center;font-size:18px;line-height:1.7">
+            In every crowd, my heart knows your name,<br/>
+            In every silence, it sounds the same.<br/>
+            If love is a road, then here I stay,<br/>
+            Choosing you — in every way.<br/><br/>
+            Not perfect days, but honest hearts,<br/>
+            A million tomorrows, a thousand starts.<br/>
+            This is my truth, simple and clear:<br/>
+            Dineo, my Valentine — my always, my here. ❤️
+          </p>`;
+        document.body.appendChild(poem);
+        poem.scrollIntoView({behavior:'smooth'});
+      }, 900);
+    });
+  </script></body>
+</html>
